@@ -60,7 +60,7 @@ Seasonal items SHALL be available only when the player's local date falls in the
 - **THEN** Pumpkin Spice Latte appears in the New/Seasonal category and Peppermint Mocha does not (unless it is that day's random "New" item)
 
 ### Requirement: Item images
-Every menu item SHALL show a product photo on its POS card. If the photo is missing or fails to load, the card SHALL show a fallback emoji for the item's category instead.
+Every menu item SHALL show a product photo on its POS card. Photos SHALL be licensed and credited in `public/images/CREDITS.md`, and cropped so the food is centered in the frame. If the photo is missing or fails to load, the card SHALL show a fallback emoji for the item's category instead.
 
 #### Scenario: Missing photo fallback
 - **WHEN** an item's image file fails to load
