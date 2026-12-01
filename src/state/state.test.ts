@@ -164,7 +164,7 @@ describe('persistence', () => {
   test('reload restores revenue', () => {
     const store = memStorage();
     saveState({ ...fresh(), revenueCents: 4210 }, store);
-    expect(loadState(5, NOW, 'en-US', store).revenueCents).toBe(4210);
+    expect(loadState(5, NOW, store).revenueCents).toBe(4210);
   });
 
   test('throwing storage falls back to defaults', () => {
@@ -176,7 +176,7 @@ describe('persistence', () => {
         throw new Error('blocked');
       },
     };
-    const s = loadState(5, NOW, 'zh-TW', bad);
+    const s = loadState(5, NOW, bad);
     expect(s.revenueCents).toBe(0);
     expect(s.lang).toBe('zh');
     expect(() => saveState(s, bad)).not.toThrow();
@@ -185,8 +185,8 @@ describe('persistence', () => {
   test('new day resets customersToday', () => {
     const store = memStorage();
     saveState({ ...fresh(), customersToday: 7 }, store);
-    expect(loadState(5, NOW, 'en', store).customersToday).toBe(7);
-    expect(loadState(5, NOW + 86_400_000, 'en', store).customersToday).toBe(0);
+    expect(loadState(5, NOW, store).customersToday).toBe(7);
+    expect(loadState(5, NOW + 86_400_000, store).customersToday).toBe(0);
     expect(JSON.parse(store.data[STORAGE_KEY]).revenueCents).toBe(0);
   });
 

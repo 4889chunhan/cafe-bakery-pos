@@ -6,9 +6,9 @@ export const STRINGS = {
   revenue: { en: 'Revenue', zh: '營業額' },
   rating: { en: 'Avg rating', zh: '平均評分' },
   customersToday: { en: 'Customers today', zh: '今日客人' },
-  sound: { en: 'Sound', zh: '音效' },
-  soundOn: { en: 'Sound on', zh: '音效開' },
-  soundOff: { en: 'Sound off', zh: '音效關' },
+  sound: { en: 'Music', zh: '音樂' },
+  soundOn: { en: 'Music on — tap to turn off', zh: '音樂播放中，點一下關閉' },
+  soundOff: { en: 'Music off — tap to play', zh: '音樂已關閉，點一下播放' },
   newGame: { en: 'New game', zh: '重新開始' },
   newGameConfirm: {
     en: 'Start a new game? Revenue, ratings and stock will be reset.',
@@ -124,6 +124,43 @@ export const STRINGS = {
   lowItems: { en: '{n} low', zh: '{n} 項不足' },
   allGood: { en: 'All stocked', zh: '庫存充足' },
 
+  // First-visit tour
+  tourHelp: { en: 'How to play', zh: '操作說明' },
+  tourSkip: { en: 'Skip', zh: '略過' },
+  tourBack: { en: 'Back', zh: '上一步' },
+  tourNext: { en: 'Next', zh: '下一步' },
+  tourDone: { en: 'Start playing', zh: '開始營業' },
+  tour1_title: { en: 'Welcome a customer and see what they want', zh: '迎接客人，看看客人想點哪些品項' },
+  tour1_body: {
+    en: 'Read the speech bubble carefully: size, temperature, milk, syrup and how they will pay. Keep an eye on the patience bar.',
+    zh: '仔細看對話框裡的尺寸、溫度、奶類、糖漿與付款方式，也別忘了留意耐心指數。',
+  },
+  tour2_title: { en: 'Ring up the items on the POS', zh: '在 POS 點選客人要的品項' },
+  tour2_body: {
+    en: 'Pick a category on the left. Tap a drink to customize it; combos have their own tab.',
+    zh: '從左側選擇分類，點飲品可以客製化；套餐在「套餐」分頁。',
+  },
+  tour3_title: { en: 'Check the order, then send it', zh: '確認訂單內容，送單並結帳' },
+  tour3_body: {
+    en: 'Adjust quantities or tap a line to edit it. When it matches the customer, press Send & Checkout.',
+    zh: '可以調整數量或點選品項重新編輯，確認和客人點的一樣後按「送單並結帳」。',
+  },
+  tour4_title: { en: 'Take payment the way they asked', zh: '依照客人指定的方式付款' },
+  tour4_body: {
+    en: 'Discounts apply automatically. For cash, count out the correct change.',
+    zh: '折扣會自動計算；如果是現金，記得找對零錢。',
+  },
+  tour5_title: { en: 'Restock when ingredients run low', zh: '原料不足時，進入補貨區' },
+  tour5_body: {
+    en: 'The badge shows how many ingredients are low. Low items can’t be sold, and if too many run low you must restock before the next customer.',
+    zh: '紅色數字代表不足的原料數量。原料不足的品項無法販售，不足太多時要先補貨才能迎接下一位客人。',
+  },
+  tour6_title: { en: 'Grow your revenue and rating', zh: '累積營業額與好評' },
+  tour6_body: {
+    en: 'Every customer rates you on accuracy and speed. Reopen this guide anytime with the ? button.',
+    zh: '每位客人都會依正確度與速度評分。隨時可以按右上角的「?」再看一次說明。',
+  },
+
   // Result
   resultTitle: { en: 'Order Result', zh: '本單結算' },
   customerLeft: { en: 'The customer left', zh: '客人離開了' },
@@ -176,8 +213,7 @@ export function t(lang: Lang, key: StringKey | string, vars: Record<string, stri
   return s;
 }
 
-/** Initial language: saved choice, else zh if the browser language starts with "zh". */
-export function initialLang(saved: Lang | undefined | null, browserLang: string | undefined): Lang {
-  if (saved === 'en' || saved === 'zh') return saved;
-  return browserLang?.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+/** Initial language: the player's saved choice, else 繁中 on a first visit (whatever the browser language). */
+export function initialLang(saved: Lang | undefined | null): Lang {
+  return saved === 'en' || saved === 'zh' ? saved : 'zh';
 }

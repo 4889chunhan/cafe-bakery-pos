@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useReducer, useRef, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import type { L10n } from '../data/types';
 import { CONFIG } from '../engine/config';
 import { currencyFor, type Currency } from '../engine/currency';
@@ -16,6 +16,8 @@ interface Ctx {
   cur: Currency;
   /** Format a USD-cents amount in the display currency. */
   money: (cents: number) => string;
+  /** Freezes the game clock, e.g. while the tour is open. */
+  setPaused: (paused: boolean) => void;
 }
 
 const GameCtx = createContext<Ctx | null>(null);
@@ -24,11 +26,12 @@ export const randomSeed = () => Math.floor(Math.random() * 2 ** 31);
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(gameReducer, undefined, () =>
-    loadState(randomSeed(), Date.now(), typeof navigator !== 'undefined' ? navigator.language : undefined),
+    loadState(randomSeed(), Date.now()),
   );
 
-  // Game clock: drains patience and runs the restock queue. Paused while the result card is open.
-  const needsTick = (state.phase === 'ordering' || state.phase === 'checkout') || state.restockQueue.length > 0;
+  // Game clock: drains patience and runs the restock queue. Paused while the result card or tour is open.
+  const [paused, setPaused] = useState(false);
+  const needsTick = !paused && ((state.phase === 'ordering' || state.phase === 'checkout') || state.restockQueue.length > 0);
   const last = useRef(0);
   useEffect(() => {
     if (!needsTick) return;
@@ -58,7 +61,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const cur = currencyFor(lang);
   const money = useCallback((cents: number) => formatMoney(cents, cur), [cur]);
 
-  return <GameCtx.Provider value={{ state, dispatch, t, l, cur, money }}>{children}</GameCtx.Provider>;
+  return <GameCtx.Provider value={{ state, dispatch, t, l, cur, money, setPaused }}>{children}</GameCtx.Provider>;
 }
 
 export function useGame(): Ctx {

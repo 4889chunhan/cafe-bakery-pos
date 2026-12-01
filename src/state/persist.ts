@@ -23,7 +23,7 @@ function safeStorage(): StorageLike | null {
   }
 }
 
-export function loadState(seed: number, now: number, browserLang?: string, storage = safeStorage()): GameState {
+export function loadState(seed: number, now: number, storage = safeStorage()): GameState {
   let saved: Partial<Saved> | null = null;
   try {
     const raw = storage?.getItem(STORAGE_KEY);
@@ -31,7 +31,7 @@ export function loadState(seed: number, now: number, browserLang?: string, stora
   } catch {
     saved = null;
   }
-  const lang: Lang = initialLang(saved?.lang, browserLang);
+  const lang: Lang = initialLang(saved?.lang);
   const base = newGameState(seed, now, lang);
   if (!saved) return base;
 
@@ -48,7 +48,7 @@ export function loadState(seed: number, now: number, browserLang?: string, stora
     stock,
     revenueCents: saved.revenueCents ?? 0,
     ratings: Array.isArray(saved.ratings) ? saved.ratings : [],
-    sound: saved.sound ?? true,
+    sound: saved.sound ?? false,
     orderNo: saved.orderNo ?? 1,
     dayKey: today,
     customersToday: sameDay ? (saved.customersToday ?? 0) : 0,

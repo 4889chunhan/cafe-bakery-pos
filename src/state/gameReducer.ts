@@ -115,7 +115,7 @@ export function rollDailyNew(seed: number, now: number): string | null {
 export function newGameState(seed: number, now: number, lang: Lang): GameState {
   return {
     lang,
-    sound: true,
+    sound: false,
     view: 'pos',
     phase: 'idle',
     customer: null,

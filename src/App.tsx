@@ -8,11 +8,15 @@ import { OrderPanel } from './components/OrderPanel';
 import { PaymentPanel } from './components/PaymentPanel';
 import { PosPanel } from './components/PosPanel';
 import { ResultCard } from './components/ResultCard';
+import { Tour, tourSeen } from './components/Tour';
 import { GameProvider, useGame } from './state/GameContext';
+import { useMusic } from './state/useMusic';
 
 function Board() {
   const { state, dispatch } = useGame();
   const [edit, setEdit] = useState<EditTarget | null>(null);
+  const [touring, setTouring] = useState(() => !tourSeen());
+  useMusic(state.sound);
 
   const onEditLine = (line: OrderLine) => {
     if (line.type !== 'item') return;
@@ -22,7 +26,7 @@ function Board() {
 
   return (
     <div className="app">
-      <Header />
+      <Header onHelp={() => setTouring(true)} />
       <main className="board">
         <div className="col-left">
           <CustomerPanel />
@@ -34,6 +38,7 @@ function Board() {
         </div>
       </main>
       <ResultCard />
+      {touring && <Tour onClose={() => setTouring(false)} />}
     </div>
   );
 }

@@ -14,11 +14,15 @@ The header SHALL have an EN / 中文 toggle. Switching it SHALL change every UI 
 - **THEN** the customer's current dialogue, the POS cards and the current order lines all re-render in Traditional Chinese, and the order and patience are unchanged
 
 ### Requirement: Default language
-On first visit the game SHALL use 中文 if the browser language starts with "zh" and English otherwise. After that it SHALL use the player's last choice.
+On first visit the game SHALL use 中文, whatever the browser language, so the interface and the first-visit tour both start in Traditional Chinese. After that it SHALL use the player's last choice.
 
-#### Scenario: Chinese browser
-- **WHEN** a first-time player's browser language is zh-TW
-- **THEN** the game starts in 中文
+#### Scenario: English browser, first visit
+- **WHEN** a first-time player's browser language is en-US
+- **THEN** the game and its tour start in 中文
+
+#### Scenario: Returning player
+- **WHEN** a player switched to EN on a previous visit
+- **THEN** the game starts in English
 
 ### Requirement: Complete translations
 Every user-facing string, menu item and dialogue template SHALL exist in both languages. If a translation is missing, the English text SHALL be shown instead of a blank or a raw key.

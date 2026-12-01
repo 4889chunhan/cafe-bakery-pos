@@ -1,7 +1,7 @@
 import { averageRating } from '../state/gameReducer';
 import { randomSeed, useGame } from '../state/GameContext';
 
-export function Header() {
+export function Header({ onHelp }: { onHelp: () => void }) {
   const { state, dispatch, t, money } = useGame();
   const avg = averageRating(state.ratings);
 
@@ -48,10 +48,14 @@ export function Header() {
         <button
           className="icon-btn"
           onClick={() => dispatch({ type: 'TOGGLE_SOUND' })}
+          aria-pressed={state.sound}
           title={state.sound ? t('soundOn') : t('soundOff')}
           aria-label={state.sound ? t('soundOn') : t('soundOff')}
         >
           {state.sound ? '🔊' : '🔇'}
+        </button>
+        <button className="icon-btn help-btn" onClick={onHelp} title={t('tourHelp')} aria-label={t('tourHelp')}>
+          ?
         </button>
         <button className="pill-btn ghost" onClick={newGame}>
           ↺ {t('newGame')}

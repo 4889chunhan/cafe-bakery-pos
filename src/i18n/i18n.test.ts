@@ -21,10 +21,10 @@ describe('t()', () => {
 });
 
 describe('initialLang', () => {
-  test('zh-TW → zh, en-US → en, saved wins', () => {
-    expect(initialLang(null, 'zh-TW')).toBe('zh');
-    expect(initialLang(null, 'en-US')).toBe('en');
-    expect(initialLang('en', 'zh-TW')).toBe('en');
+  test('first visit is 繁中, saved choice wins', () => {
+    expect(initialLang(null)).toBe('zh');
+    expect(initialLang(undefined)).toBe('zh');
+    expect(initialLang('en')).toBe('en');
   });
 });
 
