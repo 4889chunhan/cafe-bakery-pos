@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-onboarding-tour-and-music. Update Purpose after archive.
+Plays looping café background music, toggled from the header, within browser autoplay rules.
 
 ## Requirements
 

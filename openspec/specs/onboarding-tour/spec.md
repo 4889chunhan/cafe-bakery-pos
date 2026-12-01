@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-onboarding-tour-and-music. Update Purpose after archive.
+Teaches new players the POS workflow with a step-by-step spotlight tour on their first visit.
 
 ## Requirements
 
